@@ -346,6 +346,19 @@ function renderSettings() {
     </div>`;
   }
 
+  if (outlet.combined) {
+    html += `
+    <div class="card dept-card">
+      <h2>${esc(outlet.name)} staff password</h2>
+      <label for="outletpw">One password for all ${esc(outlet.name)} staff <span class="${outlet.staffPasswordSet ? 'status-ok' : 'status-no'}" data-outletstatus>${outlet.staffPasswordSet ? '(set)' : '(not set yet, staff cannot log in)'}</span></label>
+      <div class="pw-row">
+        <input type="text" id="outletpw" data-outletpw placeholder="Type a new password" autocomplete="off" maxlength="64">
+        <button type="button" class="btn small" data-setoutletpw>${outlet.staffPasswordSet ? 'Change password' : 'Set password'}</button>
+      </div>
+      <p class="hint">Staff pick "${esc(outlet.name)}" on the staff page, enter this password, and see every department's roster. Staff who are already logged in stay logged in.</p>
+    </div>`;
+  }
+
   html += outlet.departments.map((d) => `
     <div class="card dept-card" data-dept="${esc(d.id)}">
       <h2>${esc(d.name)}</h2>
@@ -373,13 +386,13 @@ function renderSettings() {
         </div>
       </div>
       <div style="margin-top:12px"><button type="button" class="btn small" data-save>Save staff &amp; posts</button></div>
-      <hr class="sep">
+      ${outlet.combined ? '' : `      <hr class="sep">
       <label for="pw-${esc(d.id)}">Staff password for ${esc(d.name)} <span class="${d.hasPassword ? 'status-ok' : 'status-no'}" data-pwstatus>${d.hasPassword ? '(set)' : '(not set yet, staff cannot log in)'}</span></label>
       <div class="pw-row">
         <input type="text" id="pw-${esc(d.id)}" data-pw placeholder="Type a new password" autocomplete="off" maxlength="64">
         <button type="button" class="btn small" data-setpw>${d.hasPassword ? 'Change password' : 'Set password'}</button>
       </div>
-      <p class="hint">Everyone in this department uses this one password. Change it any time. Staff who are already logged in stay logged in.</p>
+      <p class="hint">Everyone in this department uses this one password. Change it any time. Staff who are already logged in stay logged in.</p>`}
     </div>`).join('');
 
   if (isSuper()) {
@@ -427,6 +440,18 @@ $('#settingsPanel').addEventListener('click', async (ev) => {
       const st = $('[data-supstatus]'); st.textContent = '(set)'; st.className = 'status-ok';
       t.textContent = 'Change password';
       toast(`${curOutlet().name} supervisor password updated.`);
+    } catch (e) { toast(e.message, true); }
+    return;
+  }
+  if (t.matches('[data-setoutletpw]')) {
+    const input = $('[data-outletpw]');
+    try {
+      await api('setOutletPassword', { method: 'POST', token: A.token, body: { outlet: A.outlet, password: input.value } });
+      input.value = '';
+      curOutlet().staffPasswordSet = true;
+      const st = $('[data-outletstatus]'); st.textContent = '(set)'; st.className = 'status-ok';
+      t.textContent = 'Change password';
+      toast(`${curOutlet().name} staff password updated.`);
     } catch (e) { toast(e.message, true); }
     return;
   }

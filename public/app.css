@@ -68,9 +68,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .hint { color: var(--muted); font-size: 13.5px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px}
-footer a{color:var(--accent);font-weight:600}
-
 /* ---------- toolbar ---------- */
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
 .toolbar .field { min-width: 150px; flex: 1 1 150px; }
@@ -200,3 +197,12 @@ select.cover.on { color: var(--ink); border-style: solid; border-color: var(--go
 select.cover:disabled { opacity: .35; }
 .roster tfoot tr.cover-row th, .roster tfoot tr.cover-row td { border-top: 1px dashed var(--line); }
 @media print { select.cover:not(.on) { display: none !important; } select.cover.on { border: 0; background: transparent; } }
+
+/* ---------- all departments on one page (Hotel) ---------- */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.dept-block { scroll-margin-top: 12px; }
+.dept-title { font: 600 21px var(--serif); margin: 22px 0 8px; }
+.dept-block:first-child .dept-title { margin-top: 6px; }
+select optgroup { font-weight: 700; }
+@media print { .jump { display: none !important; } .dept-block { break-inside: avoid; } .dept-title { margin-top: 14px; } }
+.jump a.btn { text-decoration: none; display: inline-flex; align-items: center; }

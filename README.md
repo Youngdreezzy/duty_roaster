@@ -2,7 +2,9 @@
 
 A simple roster system for F&B staff.
 
-- **Staff page** (`/`): staff pick their outlet and department, enter the shared department password, and see the published roster. They can pick their name to highlight their row and see "my week". A link like `/?outlet=hotel` opens with the Hotel already selected.
+- **Staff page** (`/`): staff pick their outlet, enter the password, and see the published roster. They can pick their name to highlight their row and see "my week". A link like `/?outlet=hotel` opens with the Hotel already selected.
+  - **Hotel:** staff pick only "Hotel", use **one hotel password**, and see Restaurant, Karaoke Bar and Pool Bar together on one page.
+  - **Vibes Lounge:** staff still pick their department and use that department's password.
 - **Supervisor page** (`/admin`): fill the weekly grid with dropdowns, save a draft, then publish.
 - Plain HTML, CSS and JavaScript, a few small serverless API files, Upstash Redis for storage, hosted on Vercel.
 
@@ -12,9 +14,9 @@ A simple roster system for F&B staff.
 |---|---|---|
 | **Super admin** (password = `ADMIN_PASSWORD` in Vercel) | Supervisor page > "Super admin" | Everything: all outlets, set each outlet's supervisor password, add departments, load sample data |
 | **Outlet supervisor** (e.g. "Hotel supervisor") | Supervisor page > "Hotel supervisor" | Fill and publish rosters, edit staff names, shifts/posts, cover places and staff passwords **for their own outlet only** |
-| **Staff** | Staff page | View their own department's published roster only |
+| **Staff** | Staff page | View published rosters: all Hotel departments (Hotel), or their own department (Vibes Lounge) |
 
-Passwords: each outlet has one supervisor password (set by the super admin), and each department has one shared staff password (set by the super admin or that outlet's supervisor). Hotel and Vibes Lounge passwords are completely separate.
+Passwords: each outlet has one supervisor password (set by the super admin). Staff passwords: the Hotel has one password for all its staff; Vibes Lounge has one shared password per department. Either can be set by the super admin or that outlet's supervisor. Hotel and Vibes Lounge passwords are completely separate.
 
 ## Departments set up
 
@@ -33,7 +35,7 @@ Names, posts, cover places and shift notes can all be corrected inside the app (
 
 1. Open `your-site/admin`, choose **Super admin**, and log in with `ADMIN_PASSWORD`.
 2. Open the **Staff, posts & passwords** tab. For each outlet (switch with the Outlet dropdown on the Roster tab) set the **supervisor password**. Until you do, nobody can log in as that outlet's supervisor.
-3. For the Hotel, set the staff password for Restaurant, Karaoke Bar and Pool Bar, and check every name.
+3. For the Hotel, set the one **Hotel staff password** (top of the Hotel settings), and check every name. The old separate Restaurant, Karaoke Bar and Pool Bar passwords are no longer used. Hotel staff who were already logged in will be asked to log in once more.
 4. Your existing Vibes Lounge staff, posts, passwords and rosters are kept. The Hotel is added automatically.
 
 ## Day-to-day use (supervisor)

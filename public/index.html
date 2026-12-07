@@ -28,9 +28,11 @@
         <label for="outlet">Outlet</label>
         <select id="outlet"></select>
       </div>
-      <label for="dept">Department</label>
-      <select id="dept"></select>
-      <label for="password">Department password</label>
+      <div id="deptField">
+        <label for="dept">Department</label>
+        <select id="dept"></select>
+      </div>
+      <label for="password" id="pwLabel">Department password</label>
       <input type="password" id="password" autocomplete="current-password" required>
       <div class="err" id="loginErr" role="alert"></div>
       <button class="btn block" id="loginBtn" type="submit">View roster</button>
@@ -62,10 +64,9 @@
       <div class="days" id="myDays"></div>
     </div>
 
+    <div class="jump" id="jumpNav" hidden></div>
     <div id="tableArea"></div>
   </section>
-  <footer> app by <a href="https://x.com/Youngdreezzy" target="_blank" rel="noopener">IT 👾💥</a></footer></main>
-
 </main>
 
 <script src="/common.js"></script>
