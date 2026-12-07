@@ -206,3 +206,7 @@ select.cover:disabled { opacity: .35; }
 select optgroup { font-weight: 700; }
 @media print { .jump { display: none !important; } .dept-block { break-inside: avoid; } .dept-title { margin-top: 14px; } }
 .jump a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+.footer {
+  align-items: center;
+}
